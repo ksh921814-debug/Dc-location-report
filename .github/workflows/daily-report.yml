@@ -1,0 +1,42 @@
+.github/workflows/daily-report.yml
+name: 매일 데이터센터 보고서 갱신
+
+on:
+  schedule:
+    - cron: "0 22 * * *"      # 매일 07:00 KST (= 전날 22:00 UTC)
+  workflow_dispatch:          # Actions 탭에서 'Run workflow' 버튼으로 즉시 실행
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 한글 명조·Times 호환 서체 설치
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk fonts-liberation
+
+      - name: 패키지 설치
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: 수집 → 엑셀 → PDF
+        env:
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_SECRET: ${{ secrets.NAVER_SECRET }}
+        run: python main.py
+
+      - name: 결과 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dc_db.xlsx output/
+          git commit -m "자동 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)" || echo "변경 없음"
+          git push
