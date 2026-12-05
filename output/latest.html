@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>국내 데이터센터 입지 변화 분석 보고서</title>
+<style>
+  /* 라틴 문자는 Times New Roman, 한글은 바탕체로 떨어지도록 순서 지정 */
+  :root { --serif: "Times New Roman", "Liberation Serif", "Batang", "바탕", "Noto Serif CJK KR", "Noto Serif KR", serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: var(--serif); color: #111; font-size: 10pt; line-height: 1.45;
+         word-break: keep-all; font-variant-numeric: tabular-nums; }
+  h1 { font-size: 18pt; font-weight: 700; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #555; letter-spacing: -0.01em; }
+  .summary { border-top: 1px solid #111; border-bottom: 1px solid #111; padding: 7px 10px 6px; margin-bottom: 12px; }
+  .summary .t { font-weight: 700; font-size: 11pt; margin-bottom: 3px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #111; border-bottom: 1px solid #111; margin-bottom: 14px; }
+  .kpi { padding: 6px 10px 5px; border-left: 1px solid #bbb; }
+  .kpi:first-child { border-left: none; }
+  .kpi .l { font-weight: 700; font-size: 10pt; }
+  .kpi .v { font-size: 16pt; font-weight: 700; line-height: 1.25; }
+  .kpi .v small { font-size: 10.5pt; margin-left: 1px; }
+  .kpi .n { font-size: 8.5pt; color: #555; }
+  h2 { font-size: 12pt; font-weight: 700; margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #111; }
+  section { margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { background: #efefef; font-weight: 700; padding: 4px 6px; white-space: nowrap; border-top: 1px solid #111; border-bottom: 1px solid #888; text-align: center; }
+  th.l, td.l { text-align: left; }
+  td { padding: 3px 6px; border-bottom: 1px solid #d4d4d4; text-align: center; vertical-align: middle; }
+  th.keep { background: #dcdcdc; }
+  tr.tot td { background: #efefef; font-weight: 700; border-top: 1px solid #888; border-bottom: 1px solid #111; }
+  td.r { text-align: right; }
+  .b { font-weight: 700; }
+  .meta { border-top: 1px solid #bbb; padding-top: 6px; font-size: 8pt; color: #333; line-height: 1.55; }
+  .meta a { color: #111; }
+</style>
+</head>
+<body>
+<h1>국내 데이터센터 입지 변화 분석 보고서</h1>
+
+<div class="summary">
+  <div class="t">요약</div>
+  <ul><li>경쟁가설분석(ACH) 결과, 비수도권 이동의 1차 동인은 전력 제약(H1)이며 정책 유도(H2)가 이를 증폭함.</li><li>수도권은 신청 용량 대비 승인 3.0%로 전력 병목 뚜렷, GW급 대형 사업은 비수도권에서 착공.</li><li>수도권 투자는 전력 확보 자산 위주로 지속, 시장은 &#39;지방 신규 개발&#39;과 &#39;수도권 희소 자산&#39;으로 양분.</li></ul>
+</div>
+
+<div class="kpis">
+
+  <div class="kpi">
+    <div class="l">수도권 공급불가 판정</div>
+    <div class="v">53.4<small>%</small></div>
+    <div class="n">279 / 522건 (’24.8~’26.3)</div>
+  </div>
+
+  <div class="kpi">
+    <div class="l">수도권 전력 승인률</div>
+    <div class="v">3.0<small>%</small></div>
+    <div class="n">33,592 → 1,010MW</div>
+  </div>
+
+  <div class="kpi">
+    <div class="l">비수도권 평가 통과 용량</div>
+    <div class="v">7.0<small>GW</small></div>
+    <div class="n">시범운영 기간 64건</div>
+  </div>
+
+  <div class="kpi">
+    <div class="l">최대 단일 프로젝트</div>
+    <div class="v">1,200<small>MW</small></div>
+    <div class="n">GS 동해 AI 캠퍼스 (비수도권)</div>
+  </div>
+
+</div>
+
+<section>
+  <h2>□ 경쟁가설 검증(ACH): 전력 제약(H1) 및 정책 유도(H2) 생존</h2>
+  <table>
+    <tr>
+      <th class="l" style="width: 50%">핵심 근거 및 관측 데이터</th>
+      <th class="keep">H1. 전력 제약</th><th class="keep">H2. 정책 유도</th><th class="">H3. 주민 수용성</th><th class="">H4. 부지·지가</th>
+    </tr>
+    
+    <tr><td class="l">수도권 승인 병목 (신청 용량 대비 승인 3.0%)</td><td>++</td><td>+</td><td>0</td><td>0</td></tr>
+    
+    <tr><td class="l">규제 차등 (수도권 75점 상향·비수도권 면제 예고)</td><td>+</td><td>++</td><td>0</td><td>0</td></tr>
+    
+    <tr><td class="l">GS 동해 1.2GW, 자사 발전소 인근 입지</td><td>++</td><td>+</td><td>0</td><td>+</td></tr>
+    
+    <tr><td class="l">운용사의 수도권 전력확보 자산 투자 지속</td><td>+</td><td>0</td><td>−</td><td>−−</td></tr>
+    
+    <tr><td class="l">카카오, 시흥 무산 뒤 남양주(수도권) 착공</td><td>0</td><td>0</td><td>−</td><td>0</td></tr>
+    
+    <tr><td class="l">수도권 민원 무산·지연 (용인·고양)</td><td>0</td><td>0</td><td>++</td><td>0</td></tr>
+    
+    <tr><td class="l">10MW 미만 소형 신청 2배 급증 (’25→’26.8)</td><td>+</td><td>++</td><td>0</td><td>−</td></tr>
+    
+    <tr class="tot">
+      <td class="l">어긋남(−, −−) 합계 및 판정</td>
+      <td>0 (생존)</td><td>0 (생존)</td><td>−2 (기각)</td><td>−3 (기각)</td>
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>□ 주요 개발 사례 (사례 DB 13건 중)</h2>
+  <table>
+    <tr><th class="l">프로젝트 / 지역</th><th>권역</th><th style="text-align: right">전력 용량</th><th>진행 상태</th><th class="l">핵심 특징</th></tr>
+    
+    <tr>
+      <td class="l" style="white-space: nowrap">GS 동해 AI 캠퍼스 / 동해</td><td style="white-space: nowrap">비수도권</td><td class="r" style="white-space: nowrap">1,200 MW</td>
+      <td class="b" style="white-space: nowrap">착공</td><td class="l">자사 발전소 인근 GW급 지방 개발</td>
+    </tr>
+    
+    <tr>
+      <td class="l" style="white-space: nowrap">SK·AWS 울산 AI센터 / 남구</td><td style="white-space: nowrap">비수도권</td><td class="r" style="white-space: nowrap">103 MW</td>
+      <td class="b" style="white-space: nowrap">착공</td><td class="l">산단 입지, 1GW 확장 구상</td>
+    </tr>
+    
+    <tr>
+      <td class="l" style="white-space: nowrap">국가 AI 컴퓨팅센터 / 해남</td><td style="white-space: nowrap">비수도권</td><td class="r" style="white-space: nowrap">–</td>
+      <td class="b" style="white-space: nowrap">착공</td><td class="l">전력·용수·부지단가로 입지 선정</td>
+    </tr>
+    
+    <tr>
+      <td class="l" style="white-space: nowrap">네이버 공세동 제2DC / 용인</td><td style="white-space: nowrap">수도권</td><td class="r" style="white-space: nowrap">–</td>
+      <td class="b" style="white-space: nowrap">무산 (민원)</td><td class="l">전자파 우려로 주민 반발</td>
+    </tr>
+    
+    <tr>
+      <td class="l" style="white-space: nowrap">이지스 고양 삼송 DC / 고양</td><td style="white-space: nowrap">수도권</td><td class="r" style="white-space: nowrap">80 MW</td>
+      <td class="" style="white-space: nowrap">준공</td><td class="l">전력 확보 수도권 자산</td>
+    </tr>
+    
+  </table>
+</section>
+
+<section>
+  <h2>□ 시장 양극화 및 실무·밸류에이션 시사점</h2>
+  <ul><li><span class="b">입지 전략 분화:</span> 대기업은 지방 GW급 자가 전력형, 운용사는 수도권 전력확보 자산에 집중.</li><li><span class="b">가치평가 기준 변화:</span> 입지·지가보다 확정 수전 용량(MW)과 계통영향평가 통과 여부가 우선.</li><li><span class="b">자산 프리미엄 형성:</span> 수도권 가동 자산은 공급 제약에 따른 희소성 프리미엄 반영 필요.</li></ul>
+</section>
+
+<div class="meta">
+  <div><span class="b">방법론:</span> 네이버 뉴스 API로 기사 수집(매일 갱신) → 수기 검수로 사례 DB 13건 구축 → 정부·국회 제출 자료 지표와 결합해 경쟁가설분석(ACH) 수행.</div>
+  <div><span class="b">출처:</span> 기후에너지환경부 보도자료(’26.11), 머니투데이(’26.5.23), 블록미디어, 세계일보(’26.9.28), 전자신문(’26.11.13), 한국경제, 파이낸셜뉴스, IB토마토, MTN</div>
+  <div><span class="b">원자료 및 수집 코드(GitHub):</span> <a href="https://github.com/[아이디]/dc-location-report">https://github.com/[아이디]/dc-location-report</a> (엑셀 사례 DB · Python 수집·보고서 생성 코드)</div>
+  <div>최종 갱신 2026.12.05 21:30 KST · 작성 [이름]</div>
+</div>
+</body>
+</html>

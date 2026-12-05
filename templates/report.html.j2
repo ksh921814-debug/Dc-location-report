@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>{{ r.title }}</title>
+<style>
+  /* 라틴 문자는 Times New Roman, 한글은 바탕체로 떨어지도록 순서 지정 */
+  :root { --serif: "Times New Roman", "Liberation Serif", "Batang", "바탕", "Noto Serif CJK KR", "Noto Serif KR", serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  body { font-family: var(--serif); color: #111; font-size: 10pt; line-height: 1.45;
+         word-break: keep-all; font-variant-numeric: tabular-nums; }
+  h1 { font-size: 18pt; font-weight: 700; margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #555; letter-spacing: -0.01em; }
+  .summary { border-top: 1px solid #111; border-bottom: 1px solid #111; padding: 7px 10px 6px; margin-bottom: 12px; }
+  .summary .t { font-weight: 700; font-size: 11pt; margin-bottom: 3px; }
+  ul { margin: 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #111; border-bottom: 1px solid #111; margin-bottom: 14px; }
+  .kpi { padding: 6px 10px 5px; border-left: 1px solid #bbb; }
+  .kpi:first-child { border-left: none; }
+  .kpi .l { font-weight: 700; font-size: 10pt; }
+  .kpi .v { font-size: 16pt; font-weight: 700; line-height: 1.25; }
+  .kpi .v small { font-size: 10.5pt; margin-left: 1px; }
+  .kpi .n { font-size: 8.5pt; color: #555; }
+  h2 { font-size: 12pt; font-weight: 700; margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid #111; }
+  section { margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  th { background: #efefef; font-weight: 700; padding: 4px 6px; white-space: nowrap; border-top: 1px solid #111; border-bottom: 1px solid #888; text-align: center; }
+  th.l, td.l { text-align: left; }
+  td { padding: 3px 6px; border-bottom: 1px solid #d4d4d4; text-align: center; vertical-align: middle; }
+  th.keep { background: #dcdcdc; }
+  tr.tot td { background: #efefef; font-weight: 700; border-top: 1px solid #888; border-bottom: 1px solid #111; }
+  td.r { text-align: right; }
+  .b { font-weight: 700; }
+  .meta { border-top: 1px solid #bbb; padding-top: 6px; font-size: 8pt; color: #333; line-height: 1.55; }
+  .meta a { color: #111; }
+</style>
+</head>
+<body>
+<h1>{{ r.title }}</h1>
+
+<div class="summary">
+  <div class="t">요약</div>
+  <ul>{% for s in summary %}<li>{{ s }}</li>{% endfor %}</ul>
+</div>
+
+<div class="kpis">
+{% for k in kpis %}
+  <div class="kpi">
+    <div class="l">{{ k.label }}</div>
+    <div class="v">{{ k.value }}<small>{{ k.unit }}</small></div>
+    <div class="n">{{ k.note }}</div>
+  </div>
+{% endfor %}
+</div>
+
+<section>
+  <h2>□ 경쟁가설 검증(ACH): {{ ach.headline }}</h2>
+  <table>
+    <tr>
+      <th class="l" style="width: 50%">핵심 근거 및 관측 데이터</th>
+      {% for h in ach.hyps %}<th class="{{ 'keep' if h.survives }}">{{ h.name }}</th>{% endfor %}
+    </tr>
+    {% for e in ach.rows %}
+    <tr><td class="l">{{ e.text }}</td>{% for s in e.marks %}<td>{{ s }}</td>{% endfor %}</tr>
+    {% endfor %}
+    <tr class="tot">
+      <td class="l">어긋남(−, −−) 합계 및 판정</td>
+      {% for h in ach.hyps %}<td>{{ h.neg_label }} ({{ '생존' if h.survives else '기각' }})</td>{% endfor %}
+    </tr>
+  </table>
+</section>
+
+<section>
+  <h2>□ 주요 개발 사례 (사례 DB {{ n_cases }}건 중)</h2>
+  <table>
+    <tr><th class="l">프로젝트 / 지역</th><th>권역</th><th style="text-align: right">전력 용량</th><th>진행 상태</th><th class="l">핵심 특징</th></tr>
+    {% for c in cases %}
+    <tr>
+      <td class="l" style="white-space: nowrap">{{ c.name }}</td><td style="white-space: nowrap">{{ c.zone }}</td><td class="r" style="white-space: nowrap">{{ c.mw }}</td>
+      <td class="{{ 'b' if c.strong }}" style="white-space: nowrap">{{ c.stage }}</td><td class="l">{{ c.note }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+<section>
+  <h2>□ 시장 양극화 및 실무·밸류에이션 시사점</h2>
+  <ul>{% for i in implications %}<li><span class="b">{{ i.head }}:</span> {{ i.text }}</li>{% endfor %}</ul>
+</section>
+
+<div class="meta">
+  <div><span class="b">방법론:</span> 네이버 뉴스 API로 기사 {% if n_articles %}{{ n_articles }}건 누적 {% endif %}수집(매일 갱신) → 수기 검수로 사례 DB {{ n_cases }}건 구축 → 정부·국회 제출 자료 지표와 결합해 경쟁가설분석(ACH) 수행.</div>
+  <div><span class="b">출처:</span> {{ sources }}</div>
+  <div><span class="b">원자료 및 수집 코드(GitHub):</span> <a href="{{ r.github_url }}">{{ r.github_url }}</a> (엑셀 사례 DB · Python 수집·보고서 생성 코드)</div>
+  <div>최종 갱신 {{ updated }} · 작성 {{ r.author }}{% if n_pending %} · 검수 대기 기사 {{ n_pending }}건{% endif %}</div>
+</div>
+</body>
+</html>

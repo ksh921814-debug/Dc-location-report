@@ -1,0 +1,7 @@
+requests
+pandas
+openpyxl
+pyyaml
+jinja2
+playwright
+tzdata
