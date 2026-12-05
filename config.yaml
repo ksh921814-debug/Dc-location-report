@@ -7,8 +7,8 @@
 report:
   title: 국내 데이터센터 입지 변화 분석 보고서
   footer: 데이터센터 입지 변화 분석 브리프
-  author: "[이름]"
-  github_url: "https://github.com/[아이디]/dc-location-report"   # ← 본인 저장소 주소로 교체
+  author: "[김두현]"
+    github_url: "https://github.com/ksh921814-debug/Dc-location-report"
 
 # 수집 설정
 crawl:
